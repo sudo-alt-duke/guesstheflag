@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Name The Flag</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f6f3ec;--card:#fff;--ink:#1d1b16;--mut:#6b665a;--line:#ddd6c6;--acc:#b3261e;--ok:#d7dbd8;--okbg:#e3f3e8;--badbg:#fbe5e3;--onacc:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#242323;--card:#403f3e;--ink:#ffffff;--mut:#ffffff;--line:#4d4c4c;--acc:#4d4c4c;--ok:#5a9650;--okbg:#5a9650;--badbg:#fc1f08;--onacc:#fff}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica, sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
+main{width:100%;max-width:520px;margin:0 auto;padding:20px 16px 40px;box-sizing:border-box}
+h1{font-size:28px;margin:8px 0 2px}.sub{color:var(--mut);margin:0 0 16px}
+.bar{display:flex;justify-content:space-between;text-align:center;font:600 13px system-ui,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.prog{height:4px;background:var(--line);border-radius:2px;margin-bottom:12px}.prog i{display:block;height:100%;background:var(--acc);border-radius:2px}
+.flag{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.flag img{max-width:100%;max-height:240px;border:1px solid var(--line)}
+.opts{display:grid;gap:10px;margin-top:14px}
+button{font:inherit;font-size:16px;text-align:center;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover:not(:disabled){border-color:var(--acc)}button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}button.bad{background:var(--badbg);border-color:var(--acc);color:var(--acc)}
+.next{margin-top:14px;width:100%;text-align:center;background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}
+.ans{display:flex;gap:8px;margin-top:14px}.ans input{text-align:center;flex:1;min-width:0;font:inherit;font-size:17px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.go{text-align:center;background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}.row{display:flex;gap:8px}.hint{margin-top:10px;color:var(--mut);font-size:14px}.skip{margin-top:10px;flex:1;width:100%;text-align:center;color:var(--mut);font-size:14px}.res{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:16px}.res.yes{background:var(--okbg);color:var(--ink)}.res.no{background:var(--badbg);color:var(--ink)}
+.modes{display:grid;gap:12px}.modes button{display:block;width:100%}.modes b{display:block;font-size:20px}.modes small{color:var(--mut);font-size:14px}
+.msg{padding:30px 10px;text-align:center;color:var(--mut)}.big{font-size:56px;font-weight:700;color:var(--ink)}
+.note{color:var(--mut);font-size:12px;text-align:center;margin-top:20px}
+</style></head><body><main>
+<h1 style="text-align: center;">Name The Flag</h1>
+<div id="app"></div>
+<p class="note">All images are from Wikimedia Commons</p></main>
+<script>
+const DATA = `the Soviet Union|1923–1991
+East Germany|1959–1990
+Yugoslavia (1946–1992)
+Yugoslavia (1918–1943)
+Serbia and Montenegro (1992–2006)
+the Ottoman Empire (1844–1922)
+the Gadsden Flag|1775|Gadsden_flag.svg
+Rhodesia (1968–1979)
+Czechoslovakia|1920–1992
+Zaire (1971–1997)
+South Vietnam|1955–1975
+Biafra|1967–1970
+Libya (1977–2011)
+Libya (1951–1969)
+Libya (1969–1972)
+Spain (1931–1939)
+Tanganyika (1961–1964)
+the German Empire|1871–1918
+Germany (1919–1933)
+Prussia (1892–1918)
+Austria-Hungary (1867–1918)
+Italy (1861–1946)
+the Papal States (1825–1870)
+the Kingdom of the Two Sicilies (1816)
+the Holy Roman Empire (1400–1806)
+Greece (1822–1978)
+Albania (1946–1992)
+Bulgaria (1971–1990)
+Romania (1965–1989)
+Hungary (1949–1956)
+the Free City of Danzig|1920–1939
+the Latvian Soviet Socialist Republic|1953–1990
+the Estonian Soviet Socialist Republic|1953–1990
+the Lithuanian Soviet Socialist Republic|1953–1990
+the Ukrainian Soviet Socialist Republic|1949–1991
+the Byelorussian Soviet Socialist Republic|1951–1991
+the Georgian Soviet Socialist Republic|1951–1990
+the Armenian Soviet Socialist Republic|1952–1990
+the Kazakh Soviet Socialist Republic|1953–1991
+the Uzbek Soviet Socialist Republic|1952–1991
+the Russian Soviet Federative Socialist Republic|1954–1991
+Ichkeria|1991–2000
+Tibet|1912–1950
+Manchukuo|1932–1945
+China (1889–1912)
+China (1912–1928)
+Korea (1897–1910)
+Laos (1952–1975)
+the Khmer Republic|1970–1975
+Democratic Kampuchea|1975–1979
+Burma (1948–1974)
+Burma (1974–2010)
+Ceylon (1951–1972)
+Mongolia (1945–1992)
+Afghanistan (1931–1973)
+Afghanistan (1978–1980)
+Iraq (1921–1958)
+Iraq (1963–1991)
+Iraq (1991–2004)
+Iraq (2004–2008)
+Egypt (1952–1958)
+Egypt (1958–1971)
+Egypt (1972–1984)
+Iran (1964–1980)
+South Yemen|1967–1990
+North Yemen|1962–1990
+Hejaz (1920–1925)
+the Mali Federation|1959–1960
+the United Arab Republic|1958–1971
+the South African Republic|1857–1902
+the Orange Free State|1856–1902
+South Africa (1928–1994)
+Transkei|1976–1994
+Bophuthatswana|1972–1994
+Venda|1973–1994
+Ciskei|1981–1994
+Katanga|1960–1963
+the Congo Free State|1885–1908
+Upper Volta|1959–1984
+Malawi (1964–2010)
+the Republic of the Congo (1970–1991)
+Benin (1975–1990)
+Ethiopia (1975–1987)
+Mozambique (1975–1983)
+Zimbabwe Rhodesia|1979
+Hong Kong (1959–1997)
+Macau (1976–1999)
+the Confederate States of America (1861–1863)
+the Confederate States of America (1863–1865)
+Canada (1957–1965)
+Mexico (1916–1934)
+Mexico (1934–1968)
+the Empire of Brazil|1822–1889
+the Federal Republic of Central America|1823–1841
+Haiti (1964–1986)
+the West Indies Federation|1958–1962
+<!-- Lol --> Saar (1947–1956)`;
+const E = DATA.split("\n").map(l=>{const[s,e,f]=l.split("|");const m=s.match(/\((.*)\)/);let b=s.replace(/\s*\(.*\)/,"").replace(/^the /,"");b=b[0].toUpperCase()+b.slice(1);
+ return {base:b,era:m?m[1]:e,label:b+" ("+(m?m[1]:e)+")",file:f||"Flag_of_"+s.replace(/ /g,"_")+".svg"};});
+const app=document.getElementById("app");let TOTAL=100,MODE="";
+let queue,n,score,streak,best=0,nextP=null;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const url=f=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width=480";
+function load(e){return new Promise(r=>{const im=new Image();const t=setTimeout(()=>r(null),9000);im.onload=()=>{clearTimeout(t);r(im)};im.onerror=()=>{clearTimeout(t);r(null)};im.src=url(e.file)})}
+let lastBase=null;
+async function pull(){while(queue.length){let k=queue.findIndex(x=>x.base!==lastBase);if(k<0)k=0;const e=queue.splice(k,1)[0],im=await load(e);if(im){lastBase=e.base;return{e,im}}}return null}
+const API="https://commons.wikimedia.org/w/api.php?action=query&list=categorymembers&cmlimit=500&format=json&origin=*&cmtitle=Category:";
+let ERR="";
+const api=async q=>{try{const r=await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&"+q);if(!r.ok)throw new Error("HTTP "+r.status);return(await r.json()).query||{}}catch(x){ERR=String(x.message||x);return{}}};
+const cat=async(c,t)=>((await api("list=categorymembers&cmlimit=500&cmtype="+t+"&cmtitle="+encodeURIComponent("Category:"+c))).categorymembers||[]).map(m=>m.title);
+const yearSearch=async y=>((await api("list=search&srnamespace=6&srlimit=50&srsearch="+encodeURIComponent('intitle:"Flag of" '+y+' svg'))).search||[]).map(m=>m.title);
+let subs=null;
+const BAD=/fiction|propos|fantasy|micronation|alternat|hypothet|vexillolog|template|unofficial|variant|pantone|ensign|\bjack\b|standard|pennant|reverse|ratio|wfb|merchant|naval|civil|royal|president|governor|minister|commander|army|navy|air force|police|party|company|regiment|brigade|division|corps|church|bishop|order of|school|universit|club|team|municipal|district|prefecture|county|department|banner|coat|seal|emblem|badge|colou?rs|design|rejected|draft|concept|military|war flag/i;
+function parse(t){t=t.replace(/^File:/,"");if(!/^Flag of .+\.svg$/i.test(t)||BAD.test(t))return null;
+ let st=t.replace(/^Flag of /,"").replace(/\.svg$/i,"").replace(/_/g," ");const m=st.match(/\(([^)]*\d[^)]*)\)/);
+ let b=st.replace(/\s+-\s+.*$/,"").replace(/\s*\([^)]*\)/g,"").replace(/^the /i,"").replace(/\s*[-_]\s*(?:\d{1,2}|old|new|alt|alternate|simple|simplified)$/i,"").replace(/\s+\d{1,2}$/,"").trim();if(b.length<3)return null;b=b[0].toUpperCase()+b.slice(1);if(/\d|\//.test(b))return null;
+ const era=m?m[1]:"";return{base:b,era,label:era?b+" ("+era+")":b,file:t}}
+async function discover(){
+ const years=shuf([...Array(190).keys()].map(i=>1800+i)).slice(0,10),jobs=years.map(yearSearch);
+ if(!subs){for(const r of ["Historical flags by country","Historical flags","Flags of former countries"]){subs=(await cat(r,"subcat")).map(x=>x.replace(/^Category:/,"")).filter(x=>!BAD.test(x));if(subs.length>5)break}}
+ if(subs&&subs.length>5)shuf(subs).slice(0,10).forEach(c=>jobs.push(cat(c,"file")));
+ const res=await Promise.all(jobs),seen=new Set(),out=[];
+ res.flat().forEach(t=>{const e=parse(t);if(e&&!seen.has(e.file)){seen.add(e.file);out.push(e)}});
+ return out.length>=30?out:null}
+const KNOWN=new Set("soviet union,germany,east germany,west germany,russia,france,italy,spain,japan,china,united kingdom,united states,canada,mexico,brazil,india,australia,ottoman empire,german empire,austria-hungary,yugoslavia,czechoslovakia,prussia,egypt,iraq,iran,south africa,rhodesia,confederate states of america,gadsden flag,holy roman empire,greece,poland,hungary,romania,bulgaria,turkey,tibet,vietnam,south vietnam,korea,burma,hong kong,cuba,argentina,portugal,netherlands,sweden,norway,denmark,finland,libya,israel,afghanistan,zaire,manchukuo,ceylon,albania,russian empire,austria,serbia and montenegro".split(","));
+const known=e=>KNOWN.has(e.base.toLowerCase());
+function menu(){app.innerHTML=`<div class="modes"><button data-m="Easy"><b>Easy</b><small>Easy for the dumb</small></button><button data-m="Medium"><b>Medium</b><small>For the more knowledgable</small></button><button data-m="Hard"><b>Hard</b><small>Very Hard, all very niche flags that most people won't know.</small></button></div>`;
+ app.querySelectorAll("button").forEach(b=>b.onclick=()=>start(b.dataset.m))}
+async function start(mode){MODE=mode;app.innerHTML='<div class="msg">Finding random flags on Wikimedia Commons…</div>';
+ let pool=null;ERR="";try{pool=await discover()}catch(x){ERR=String(x)}
+ document.querySelector(".note").textContent=pool?"Loaded "+pool.length+" random flags from Wikimedia Commons.":"Could not reach Wikimedia Commons ("+(ERR||"no results")+"), so this game uses the built-in list. Open the downloaded file directly in a browser to get random flags.";
+ const all=[...(pool||[]),...E],seen=new Set(),u=all.filter(e=>!seen.has(e.file)&&seen.add(e.file));buildVocab(u);
+ let f=mode==="Easy"?u.filter(known):mode==="Hard"?u.filter(e=>!known(e)):u;
+ if(f.length<15)f=u;
+ const prim=new Set((pool||[]).map(e=>e.file));
+ f.sort((x,y)=>(prim.has(y.file)-prim.has(x.file)));
+ queue=shuf(f.filter(e=>prim.has(e.file))).concat(shuf(f.filter(e=>!prim.has(e.file))));
+ {const c={};queue=queue.filter(e=>(c[e.base]=(c[e.base]||0)+1)<=2)}
+ TOTAL=Math.min(100,queue.length);lastBase=null;n=0;score=0;streak=0;nextP=pull();round()}
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&/g," and ").replace(/[^a-z0-9 ]/g," ").replace(/soviet (federative |autonomous )?(socialist )?republic/g,m=>/autonomous/.test(m)?"assr":"ssr").replace(/\s+/g," ").trim().replace(/^(?:flag of |the |old |former |historical |ancient )+/,"").replace(/ flag$/,"").trim();
+const AL={"Soviet Union":["ussr","cccp","su","union of soviet socialist republics","soviet"],"East Germany":["gdr","ddr","german democratic republic"],"West Germany":["frg","federal republic of germany"],"Confederate States of America":["confederacy","confederate states","csa","confederate","dixie"],"Ottoman Empire":["ottoman","ottomans","ottoman turkey","turkey"],"Gadsden Flag":["gadsden","dont tread on me","dont tread on me flag"],"German Empire":["imperial germany","second reich","kaiserreich","deutsches reich","german reich","wilhelmine germany"],"Germany":["weimar republic","weimar germany","weimar","federal germany","west germany"],"Nazi Germany":["third reich","germany nazi","nazi"],"Burma":["myanmar"],"Ceylon":["sri lanka"],"Iran":["persia"],"South Vietnam":["republic of vietnam","rvn"],"North Vietnam":["dvr","democratic republic of vietnam"],"Democratic Kampuchea":["kampuchea","cambodia","khmer rouge"],"Khmer Republic":["khmer","cambodia"],"Zaire":["drc","dr congo","democratic republic of congo","congo kinshasa","belgian congo"],"Czechoslovakia":["czecho slovakia","czech and slovak","czechoslovak"],"Serbia and Montenegro":["yugoslavia","fr yugoslavia"],"Yugoslavia":["jugoslavia","sfr yugoslavia"],"Byelorussian Soviet Socialist Republic":["byelorussia","belorussia","belarusian","belarusian ssr","belarus ssr","white russia"],"Ichkeria":["chechnya","chechen republic of ichkeria","chechen"],"Upper Volta":["burkina faso"],"Tanganyika":["tanzania"],"Dahomey":["benin"],"Siam":["thailand"],"Holy Roman Empire":["hre","holy roman","the empire"],"Austria-Hungary":["austro hungarian empire","austro hungary","austro hungarian","austrian empire","dual monarchy"],"South Korea":["korea","republic of korea","rok"],"North Korea":["korea","dprk","democratic peoples republic of korea"],"Taiwan":["republic of china","roc","formosa"],"United States":["usa","us","america","united states of america"],"United Kingdom":["uk","britain","great britain","england"],"Russia":["russian federation","russian empire"],"Rhodesia":["southern rhodesia"],"Hong Kong":["british hong kong"],"Macau":["macao"],"Congo Free State":["belgian congo","congo"],"Mali Federation":["mali"],"United Arab Republic":["uar"],"Manchukuo":["manchuria","manchoukuo"],"Prussia":["kingdom of prussia","prussian"],"Papal States":["vatican","church states","states of the church"],"Kingdom of the Two Sicilies":["two sicilies","naples"],"Free City of Danzig":["danzig","gdansk"],"Orange Free State":["oranje vrystaat"],"South African Republic":["transvaal","zar","zuid afrikaansche republiek"]};
+const ALL=Object.fromEntries(Object.entries(AL).map(([k,v])=>[k.toLowerCase(),v]));
+const DEM={lithuanian:"lithuania",latvian:"latvia",estonian:"estonia",ukrainian:"ukraine",byelorussian:"belarus",georgian:"georgia",armenian:"armenia",kazakh:"kazakhstan",uzbek:"uzbekistan",russian:"russia",moldavian:"moldova",azerbaijan:"azerbaijan",azerbaijani:"azerbaijan",kirghiz:"kyrgyzstan",kyrgyz:"kyrgyzstan",tajik:"tajikistan",turkmen:"turkmenistan",german:"germany",austrian:"austria",french:"france",british:"united kingdom",italian:"italy",spanish:"spain",portuguese:"portugal",japanese:"japan",chinese:"china",mexican:"mexico",brazilian:"brazil",ethiopian:"ethiopia",polish:"poland",hungarian:"hungary",serbian:"serbia",bulgarian:"bulgaria",greek:"greece",egyptian:"egypt",iraqi:"iraq",afghan:"afghanistan",korean:"korea",vietnamese:"vietnam",persian:"iran",libyan:"libya",yemeni:"yemen",haitian:"haiti",malawian:"malawi",burmese:"burma"};
+const PRE=/^(?:kingdom|republic|empire|federal republic|democratic republic|people s republic|free city|grand duchy|duchy|principality|free state|state|union|socialist republic|islamic republic|sultanate|emirate|commonwealth|confederation|federation|territory|colony|khanate|dominion|protectorate|city|province|county) of (?:the )?(.+)$/;
+const SUF=/^(.+?) (?:empire|kingdom|republic|federation|confederation|sultanate|khanate|duchy|principality|states|state|union|colony|protectorate|dynasty|caliphate|emirate|monarchy)$/;
+function forms(base){
+ const nb=norm(base),o=new Set([nb,...(ALL[base.toLowerCase()]||[]).map(norm)]);
+ let cur=nb,m;while((m=cur.match(PRE))){cur=m[1];o.add(cur)}
+ for(const c of [...o]){const t=c.match(SUF);if(t&&t[1].length>=4){o.add(t[1]);if(DEM[t[1]])o.add(DEM[t[1]])}}
+ const s=nb.match(/^(.+) (?:ssr|assr|sfsr)$/);
+ if(s){const r=s[1],f=r.split(" ")[0],c=DEM[f];[r,r+" ssr",r+" sfsr",f,f+" ssr"].forEach(x=>o.add(x));if(c)[c,c+" ssr",c+" sfsr","ssr "+c].forEach(x=>o.add(x))}
+ const sv=nb.match(/^soviet (.+)$/);if(sv&&sv[1]!=="union")o.add(sv[1]);
+ return o}
+const GEN=new Set("the of and republic kingdom empire federal democratic people free state states union grand duchy city socialist soviet islamic united north south east west upper lower new old great holy roman flag".split(" "));
+const loose=base=>new Set(norm(base).split(" ").filter(w=>w.length>=4&&!GEN.has(w)));
+let VOC=new Map();
+function buildVocab(list){VOC=new Map();const add=(f,b)=>{let s=VOC.get(f);if(!s)VOC.set(f,s=new Set());s.add(b.toLowerCase())};
+ list.forEach(e=>forms(e.base).forEach(f=>add(f,e.base)));KNOWN.forEach(k=>forms(k).forEach(f=>add(f,k)))}
+const dist=(a,b)=>{const m=a.length,n=b.length,d=[];for(let i=0;i<=m;i++){d[i]=[i];for(let j=1;j<=n;j++)d[i][j]=i?0:j}
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]};
+const nice=t=>t.replace(/\b\w/g,c=>c.toUpperCase()).replace(/\b(Ssr|Assr|Sfsr)\b/g,m=>m.toUpperCase());
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function near(x,t){const a=x.split(" "),c=t.split(" ");
+ if(a.length===c.length){let sum=0;for(let i=0;i<c.length;i++){const L=Math.max(a[i].length,c[i].length),th=L>=9?2:L>=5?1:0,d=dist(a[i],c[i]);if(d>th)return -1;sum+=d}return sum}
+ const p=x.replace(/ /g,""),q=t.replace(/ /g,""),d=dist(p,q);return d<=(q.length>=10?1:0)?d:-1}
+function check(inp,e){
+ const x=norm(inp.replace(/\(?\b\d{3,4}\b(?:\s*[-–—]\s*\d{3,4})?\)?/g," "));if(!x)return{ok:false};
+ const b=e.base.toLowerCase(),own=forms(e.base),xs=x.replace(/ /g,"");
+ if([...own].some(f=>f===x||f.replace(/ /g,"")===xs))return{ok:true};
+ if(VOC.has(x))return{ok:false};
+ const lw=loose(e.base);if(lw.has(x))return{ok:true};
+ const cands=[...VOC];lw.forEach(w=>{if(!VOC.has(w))cands.push([w,new Set([b])])});
+ let best=null,bs=null,bd=99;
+ for(const [t,set] of cands){if(Math.abs(t.length-x.length)>3)continue;const d=near(x,t);if(d<0)continue;
+  if(d<bd||(d===bd&&set.has(b)&&!bs.has(b))){bd=d;best=t;bs=set}}
+ if(best!==null)return{ok:bs.has(b),fix:nice(best)};
+ if(x.length>=5){const c=cands.filter(([t])=>t.startsWith(x));
+ //What am i looking at?
+ if(c.length&&c.every(([,st])=>st.has(b)))return{ok:true,fix:nice(c.map(a=>a[0]).sort((p,q)=>p.length-q.length)[0])}}
+ return{ok:false}}
+async function round(){
+ if(n>=TOTAL)return finish();
+ const cur=await nextP;if(!cur)return finish();
+ app.innerHTML=`<div class="bar"><span>Flag ${n+1} / ${TOTAL} · ${MODE}</span><span>Score ${score} · Streak ${streak}</span></div><div class="prog"><i style="width:${n/TOTAL*100}%"></i></div><div class="flag"></div><form id="f" class="ans"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Which country or regime?"><button type="submit" class="go">Guess</button></form><div class="row"><button class="skip" id="hn" type="button">Hint (half point)</button><button class="skip" id="sk" type="button">I don’t know</button></div><div id="hint" class="hint"></div><div id="out"></div>`;
+ app.querySelector(".flag").appendChild(cur.im);
+ const inp=document.getElementById("in");inp.focus();let hinted=false;
+ document.getElementById("hn").onclick=()=>{hinted=true;const w=cur.e.base.split(" ").length;document.getElementById("hint").textContent="Hint: "+(cur.e.era?"in use "+cur.e.era+" · ":"")+"starts with “"+cur.e.base[0]+"” · "+w+" word"+(w>1?"s":"")+" · correct now = half a point";inp.focus()};
+  document.getElementById("f").onsubmit=ev=>{ev.preventDefault();if(inp.value.trim()){const r=check(inp.value,cur.e);answer(r.ok,cur.e,r.fix?{raw:inp.value.trim(),to:r.fix}:null,hinted)}};
+ document.getElementById("sk").onclick=()=>answer(false,cur.e,null,hinted);
+ nextP=pull();
+}
+function answer(ok,q,fx,hinted){
+ if(ok){score+=hinted?.5:1;streak++;best=Math.max(best,streak)}else streak=0;
+ app.querySelector(".ans").remove();document.getElementById("sk").remove();document.getElementById("hn").remove();
+ n++;document.getElementById("out").innerHTML=`<div class="res ${ok?"yes":"no"}">${ok?(hinted?"Correct (half point, hint used)!":"Correct!"):"Not quite."} It was <b>${q.label}</b>.${fx?`<br><small>Autocorrected “${esc(fx.raw)}” to “${esc(fx.to)}”.</small>`:""}</div><button class="next" id="nx">${n>=TOTAL?"See results":"Next flag"}</button>`;
+ let gone=false;const go=()=>{if(gone)return;gone=true;document.removeEventListener("keydown",key);app.innerHTML='<div class="msg">Loading…</div>';round()};
+ const key=ev=>{if(ev.key==="Enter")go()};
+ const nx=document.getElementById("nx");nx.onclick=go;nx.focus();setTimeout(()=>document.addEventListener("keydown",key),50);
+}
+function finish(){app.innerHTML=`<div class="flag msg"><div class="big">${score}/${n}</div><p>Best streak: ${best}</p><button class="next" id="a">Play again</button></div>`;document.getElementById("a").onclick=menu}
+menu();
+</script></body></html>
